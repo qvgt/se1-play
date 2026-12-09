@@ -104,6 +104,26 @@ class NumbersImpl implements Numbers {
 
     @Override
     public Set<Set<Integer>> findAllSums(int[] numbers, int sum) {
-        return Set.of();
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        Set<Set<Integer>> result = new HashSet<>();
+        findAllSums(numbers, sum, 0, new HashSet<>(), result);
+        return result;
+    }
+
+    private void findAllSums(int[] numbers, int target, int index,
+                             Set<Integer> current, Set<Set<Integer>> result) {
+        if (target == 0) {
+            result.add(new HashSet<>(current));
+            return;
+        }
+        if (target < 0 || index >= numbers.length) {
+            return;
+        }
+        current.add(numbers[index]);
+        findAllSums(numbers, target - numbers[index], index + 1, current, result);
+        current.remove(numbers[index]);
+        findAllSums(numbers, target, index + 1, current, result);
     }
 }
