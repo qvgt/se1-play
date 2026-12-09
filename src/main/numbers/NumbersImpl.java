@@ -1,6 +1,7 @@
 package numbers;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -85,7 +86,20 @@ class NumbersImpl implements Numbers {
 
     @Override
     public Set<Pair> findSums(int[] numbers, int sum) {
-        return Set.of();
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        Set<Pair> result = new HashSet<>();
+        Set<Long> seen = new HashSet<>();
+        for (int n : numbers) {
+            long complement = (long) sum - n;
+            if (seen.contains(complement)) {
+                int c = (int) complement;
+                result.add(new Pair(Math.min(n, c), Math.max(n, c)));
+            }
+            seen.add((long) n);
+        }
+        return result;
     }
 
     @Override
