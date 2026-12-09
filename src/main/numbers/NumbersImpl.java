@@ -1,5 +1,6 @@
 package numbers;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -44,17 +45,42 @@ class NumbersImpl implements Numbers {
 
     @Override
     public int findFirst(int[] numbers, int x) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == x) {
+                return i;
+            }
+        }
         return -1;
     }
 
     @Override
     public int findLast(int[] numbers, int x) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        for (int i = numbers.length - 1; i >= 0; i--) {
+            if (numbers[i] == x) {
+                return i;
+            }
+        }
         return -1;
     }
 
     @Override
     public List<Integer> findAll(int[] numbers, int x) {
-        return List.of();
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        List<Integer> indices = new ArrayList<>();
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == x) {
+                indices.add(i);
+            }
+        }
+        return indices;
     }
 
     @Override
